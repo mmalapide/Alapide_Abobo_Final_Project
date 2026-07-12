@@ -1,0 +1,323 @@
+/* Import Luxury Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #EBE8E3;
+  --text-main: #1A1A1A;
+  --color-espresso: #4A3B32;
+  --color-gold: #C5A059;
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Lato', sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Navigation (Flexbox) */
+header {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--bg-secondary);
+  padding: 1.5rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  color: var(--color-gold);
+}
+
+.cart-icon {
+  font-weight: bold;
+  color: var(--color-espresso);
+}
+
+/* --- Mobile Navigation Styles --- */
+
+/* Hide the hamburger icon on desktop */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--color-espresso);
+}
+
+/* Media Query for Mobile Devices (Tablets and Phones) */
+@media screen and (max-width: 768px) {
+  
+  nav {
+    flex-wrap: wrap; /* Allows items to wrap if needed */
+  }
+
+  .menu-toggle {
+    display: block; /* Show the hamburger on mobile */
+    order: 3; /* Pushes the menu icon to the right side */
+  }
+
+  .cart-icon {
+    order: 2; /* Keeps the cart next to the title */
+    margin-left: auto;
+    margin-right: 20px;
+  }
+
+  /* Style the links as a dropdown menu */
+  nav ul.nav-links {
+    display: none; /* Hidden by default on mobile */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background-color: var(--bg-primary);
+    padding: 1rem 0;
+    margin-top: 1rem;
+    border-top: 1px solid var(--bg-secondary);
+    order: 4; /* Forces the menu to drop down below the header */
+  }
+
+  /* The class we will toggle with JavaScript to show the menu */
+  nav ul.nav-links.active {
+    display: flex; 
+  }
+
+  nav ul.nav-links li {
+    margin: 1rem 0;
+  }
+}
+
+/* Hero Carousel Styling */
+.hero {
+  padding: 0; 
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 70vh; 
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.carousel-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Base state for all slides */
+.carousel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out; 
+  z-index: 1;
+}
+
+/* Active state for the visible slide */
+.carousel-item.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Carousel Images */
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65); 
+}
+
+/* Carousel Text overlay */
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--bg-primary);
+  width: 80%;
+  z-index: 3;
+}
+
+.carousel-caption h1 {
+  color: var(--bg-primary); 
+  font-size: 3.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.carousel-caption p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Carousel Navigation Buttons */
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--bg-primary);
+  border: none;
+  font-size: 2rem;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 4;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.carousel-control:hover {
+  background: var(--color-gold);
+  color: var(--bg-primary);
+}
+
+.carousel-control.prev {
+  left: 20px;
+}
+
+.carousel-control.next {
+  right: 20px;
+}
+
+/* Product Grid (CSS Grid) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Update the product card to use flexbox */
+.product-card {
+  background: #fff;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--bg-secondary);
+  transition: transform 0.3s ease;
+  
+  /* NEW: Forces all cards to stretch to the same height */
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Update the image to crop uniformly */
+.product-card img {
+  width: 100%;
+  
+  /* NEW: Sets a fixed height and crops the image beautifully without squishing it */
+  height: 280px; 
+  object-fit: cover; 
+  
+  margin-bottom: 1rem;
+}
+
+.price {
+  color: var(--color-gold);
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+
+/* Update the button */
+.btn {
+  background-color: var(--color-espresso);
+  color: var(--bg-primary);
+  border: none;
+  padding: 12px 24px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+  transition: background-color 0.3s ease;
+  
+  /* NEW: Pushes the button to the very bottom of the card, even if the title is long */
+  margin-top: auto; 
+}
+
+.btn:hover {
+  background-color: var(--color-gold);
+}
+
+/* Form Styles */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--bg-secondary);
+  font-family: 'Lato', sans-serif;
+}
+
+#form-message {
+  text-align: center;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.error { color: #d9534f; }
+.success { color: var(--color-gold); }
+
+/* Footer */
+footer {
+  background-color: var(--color-espresso);
+  color: var(--bg-primary);
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
